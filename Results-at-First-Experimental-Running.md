@@ -32,6 +32,13 @@ Results are following :
 
 Some bug is found(epoch time statistics) , and information should be more complete .(print developing data tag numbers) 
 
+###BUG
+
+An big bug founded in program : using `rectify` as the activation function in training while using `tanh` at predict(devel) . 
+
+The carelessness makes the fault , so as the bad `copy code for similar logic` behavious . Absolutely , it is needed to build another function for predict instead of adding an flag at training function , in my opinion .
+
+
 ###Next
 
 From the results , the model may have been overfiting . but we should first complete the model .
