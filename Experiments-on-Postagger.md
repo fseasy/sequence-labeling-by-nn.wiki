@@ -5,8 +5,8 @@ Experiments' result in detail on Postagger is recorded as following \:
 |      dataset     |   sentence number | word-tags pair number |
 |------------------|-------------------|-----------------------|
 |   Training       | 337,422           | 7,720,621             |
-|   Developing     | 8,000             |  -                    |
-|   Test           | -                 |                 -     |
+|   Developing     | 8,000             | 172,054               |
+|   Test           | 12,500            | 271,786               |
 
 ###Model Structure Info
 
@@ -23,6 +23,8 @@ Experiments' result in detail on Postagger is recorded as following \:
 
 ####word embedding with **Randomized** Initialization
 
+#####Train
+
 | Training Epoch | Training Acc | validation Acc | Speed(seconds / 10k samples)|   Memory cost  |
 |----------------|---------------|----------------|----------------------------|----------------|
 |       1        |   94.07%      |     94.75%     |   120.71\*                   |    -        |
@@ -35,7 +37,13 @@ Experiments' result in detail on Postagger is recorded as following \:
 
 \* Runing on Node01
 
+#####Test
+
+ACC = 96.0925 %
+
 ####word embedding loading from *gigawords*
+
+#####Train
 
 **Hit Rate**
 
@@ -56,6 +64,10 @@ Experiments' result in detail on Postagger is recorded as following \:
 |       7        |   97.07%      |     **95.28%** |   100.76                   |    -        |
 
 \* runing on Node05
+
+#####Test 
+
+ACC = 95.3254 %
 
 **Analysis**
 
@@ -90,14 +102,20 @@ May be , only half word embedding hit rate cause the strange result . The confli
 It is so lowly on Node06 , so as the bad accuracy ....
 
 
-####summarizing
+####result summarizing
 
 | word embedding initialization method | hit rate | train acc\* | best devel acc | test acc | speed(s/10k) |
 |--------------------------------------|----------|-------------|----------------|----------|--------------|
-| random                               |  -       |  98.06%     |   **96.12%**   | -        | 114.01(CPU@node01)|
-| gigawords                            |  54.17%  |  97.07%     |   95.28%       | -        | 100.76(CPU@node05) |
+| random                               |  -       |  98.06%     |   **96.12%**   | 96.10%   | 114.01(CPU@node01)|
+| gigawords                            |  54.17%  |  97.07%     |   95.28%       | 95.33%   | 100.76(CPU@node05) |
 | sogou-news                           |  67.73   |       -     |     -          | -        | -             |
 
 \* The `train acc` is the result of the epoch where validation get the best result . So as the `test_acc` , `speed`
 
+###Next
 
+1. more epoches should be demonstrated 
+
+2. smaller devel granularity( for example , not just on every epoch , but on 5,0000 samples trainning. )
+
+3. get the un-hit words , and decide what to do with decreasing when loading outer word embedding .
