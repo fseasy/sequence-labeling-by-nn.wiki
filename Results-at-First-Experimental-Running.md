@@ -18,7 +18,9 @@ Results are following :
 |BI-LSTM hidden Layer dimension | 100          | -                        |
 |BI-LSTM stacked layers number  |  1           | -                        |
 |Tag hidden dimension           | 32           | -                        |
-|Tag output dimension(tag number)| 29          | build from training data |
+|Tag output dimension(tag number)| <del>29</del> 29\*  | build from training data |
+
+\* BUG . An UNK has been add to TAG dict . it shouldn't .
 
 **Runing Status**
 
@@ -38,6 +40,7 @@ An big bug founded in program : using `rectify` as the activation function in tr
 
 The carelessness makes the fault , so as the bad `copy code for similar logic` behavious . Absolutely , it is needed to build another function for predict instead of adding an flag at training function , in my opinion .
 
+what's more , tag dict shoudn't add the UNK .
 
 ###Next
 
