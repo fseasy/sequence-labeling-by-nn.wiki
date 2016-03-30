@@ -41,6 +41,8 @@ Experiments' result in detail on Postagger is recorded as following \:
 
 ACC = 96.0925 %
 
+------------
+
 ####word embedding loading from *gigawords*
 
 #####Train
@@ -75,7 +77,13 @@ The accuracy is totally lower than model with randomized initialization .
 
 May be , only half word embedding hit rate cause the strange result . The conflict came into being with  combination of pre-trained word embedding and randomized initialization .
 
+
+***
+
+
 #### word embedding load from *Sogou-news-corpus*
+
+#####Train
 
 **Hit Rate**
 
@@ -87,19 +95,25 @@ May be , only half word embedding hit rate cause the strange result . The confli
 
 | Training Epoch | Training Acc | validation Acc | Speed(seconds / 10k samples)|   Memory cost  |
 |----------------|---------------|----------------|----------------------------|----------------|
-|       1        |   93.70%      |     93.02%     |   177.61\*                  |    -        |
-|       2        |   95.14%      |     93.81%     |   202.71                    |    -        |
+|       1        |   93.70%      |     93.02%     |   177.61\*                 |    -        |
+|       2        |   95.14%      |     93.81%     |   202.71                   |    -        |
 |       3        |   95.68%      |     94.17%     |   213.92                   |    -        |
 |       4        |   96.03%      |     94.41%     |   215.28                   |    -        |
-|       5        |   -      |     -%     |   -                   |    -        |
-|       6        |   -%      |     -%     |  -                   |    -        |
-|       7        |   -%      |     - |   -                   |    -        |
+|       5        |   96.27%      |     94.52%     |   220.29                   |    -        |
+|       6        |   96.46%      |     94.55%     |   220.76                   |    -        |
+|       7        |   96.61%      |     **94.68% **|   215.25                   |    -        |
 
 \* runing on Node06
+
+####Test 
+
+ACC = 94.6491 %
 
 **Analysis**
 
 It is so lowly on Node06 , so as the bad accuracy ....
+
+***
 
 
 ####result summarizing
@@ -107,8 +121,8 @@ It is so lowly on Node06 , so as the bad accuracy ....
 | word embedding initialization method | hit rate | train acc\* | best devel acc | test acc | speed(s/10k) |
 |--------------------------------------|----------|-------------|----------------|----------|--------------|
 | random                               |  -       |  98.06%     |   **96.12%**   | 96.10%   | 114.01(CPU@node01)|
-| gigawords                            |  54.17%  |  97.07%     |   95.28%       | 95.33%   | 100.76(CPU@node05) |
-| sogou-news                           |  67.73   |       -     |     -          | -        | -             |
+| gigawords                            |  54.17%  |  97.07%     |   95.28%       | 95.33%   | 100.76(CPU@node05)|
+| sogou-news                           |  67.73   |  96.61%     |   94.68%       | 94.65%   | 215.25(CPU@node06)|
 
 \* The `train acc` is the result of the epoch where validation get the best result . So as the `test_acc` , `speed`
 
