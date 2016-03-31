@@ -10,7 +10,43 @@ Following @OnePlus , a series of action will be done .
 
     **As the result , it seems that it is the limit of our model or corpus processing , instead of times of training iterating .**
 
-2. Statistic incorrect tags' info[TODO]
+2. Statistic incorrect tags' info[done]
+
+    using Chinese to make it clearly .
+
+    之前查看了从训练集构建的字典，发现在外部Embedding中找不到的词大多是数字（全角）、人名(*具体比例*没有统计)，因此猜测效果不佳会不会与此有关。因为看到在想过论文(Collober,2011)有将连续数字转为数字的操作，因此怀疑这步没有做会不会带来效果的降低。
+
+    怀着此疑问在devel过程中将预测出错的Tag的相关词信息都打印了出来。查看了6307个错误tag中的前5%，发现错误结果的分布与预期并不相符。
+
+    1. 的确有因为没有将数字泛化带来的错误，但很少
+    
+        如，在同一个句子中，"1:10"因为在字典中存在而被正确标记为m(量词)，但是"1:20"因为不在字典中而被记为UNK，被标记为v(动词)。
+
+        此外，如果一个数字的词语被识别为UNK，即使自己不分错，但是经过LSTM，也有可能对其他结果造成潜在影响。
+
+        因此，做 `将连续数字变为特定字符`的操作对效果提升或许是有帮助的。
+
+    2. 极少量gold词性存在疑问
+    
+        如：`俄_j    纪念_v  普希金_nh   **诞辰_v**  一百九十九_m    周年_q`
+
+        `江泽民_nh   、_wp   李鹏_nh 、_wp   朱镕基_nh   、_wp   李瑞环_nh   、_wp   李岚清_nh   等_u    中央_n  **领导_v**  同志_n  走_v    上_v    主席台_n`
+
+        `大港_n  公司_n  装卸_v  四_m    队_q    队长_n  **逄_ni**   新学_nh 说_v ` （ni表示机构类名词；这里应该首先是分词错误）
+    
+    3. 大多数是`多词性词语`词性标注错误
+
+        如：`和`的c和p词性(连词和介词) ， `经过`的p与v词性，`与`的p与c词性，`就`的d与c词性
+        
+        这似乎还是说明目前的模型表达能力还是有不足。
+
+    综上，在粗略观察错误Tag结果后，接下来就需要做：
+    
+    1. 读输入时，将连续数字串转为特定字符(Transform continues digits to specified character in reading words)
+     
+    2. 增强模型表达能力(Enhance model expression ability)
+     
+        按照师兄的指导，目前主要想将前一个的Tag输出加入到当前Tag的预测中，这样一定程度上考虑了Tag间的转移。
 
 3. corpus processing or feature engineering[TODO]
 
