@@ -16,7 +16,9 @@ Following @OnePlus , a series of action will be done .
 
 4. Check current Model[TODO]
     
-    noise processing    
+    \-noise processing
+
+    \+dropout    
 
 5. update model(+CRF)[TODO] 
 
