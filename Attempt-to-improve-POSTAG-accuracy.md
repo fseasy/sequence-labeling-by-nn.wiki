@@ -2,71 +2,85 @@ As the experiment shows , we got about 96% accuracy which is less than 97% of LT
 
 Following @OnePlus , a series of action will be done .
 
-1. More epoch and more frequently validation [done]
+###More epoch and more frequently validation [done]
 
-    30 epoch has been demonstrated and validate at every 50K samples . 
+30 epoch has been demonstrated and validate at every 50K samples . 
     
-    After the start of several epoches , As the increasing of training epoch , training accuracy increase slowly at level 98% , and end with 98.87% at the last epoch . But validation result seems not always keep slight improving . It get the best result **96.33%** between epoch 13 and 14 . After that , it slowly decreasing and keep around 96.1% . We saved the best model , and get 96.33% at test .
+After the start of several epoches , As the increasing of training epoch , training accuracy increase slowly at level 98% , and end with 98.87% at the last epoch . But validation result seems not always keep slight improving . It get the best result **96.33%** between epoch 13 and 14 . After that , it slowly decreasing and keep around 96.1% . We saved the best model , and get 96.33% at test .
 
-    **As the result , it seems that it is the limit of our model or corpus processing , instead of times of training iterating .**
+**As the result , it seems that it is the limit of our model or corpus processing , instead of times of training iterating .**
 
-2. Statistic incorrect tags' info[done]
+**update**
 
-    using Chinese to make it clearly .
+The LTP got 97+% at validation and test on the *PKU* dataset , instead of *PKU-WEIBO* joint dataset . So result should be updated .
 
-    之前查看了从训练集构建的字典，发现在外部Embedding中找不到的词大多是数字（全角）、人名(*具体比例*没有统计)，因此猜测效果不佳会不会与此有关。因为看到在想过论文(Collober,2011)有将连续数字转为数字的操作，因此怀疑这步没有做会不会带来效果的降低。
+**results in table**
 
-    怀着此疑问在devel过程中将预测出错的Tag的相关词信息都打印了出来。查看了6307个错误tag中的前5%，发现错误结果的分布与预期并不相符。
+|training acc\*| best devel(@pku-weibo)\*|test(@pku-weibo)|devel(@pku) |test(@pku)|devel(@weibo)|test(@weibo) | 
+|------------|-----------------------|----------------|------------|----------|-------------|-------------|
+| 98.87%     | 96.33%                | 96.33%         |  97.9456 % | 97.9853 % |93.1476 %   | 93.3387 %   |
 
-    1. 的确有因为没有将数字泛化带来的错误，但很少
+> training acc \:  it is the result of the last epoch
+
+> best devel \: we save the model which get the best accuracy at developing dataset . The all following result is based on the model .
+  
+###Statistic incorrect tags' info[done]
+
+using Chinese to make it clearly .
+
+之前查看了从训练集构建的字典，发现在外部Embedding中找不到的词大多是数字（全角）、人名(*具体比例*没有统计)，因此猜测效果不佳会不会与此有关。因为看到在想过论文(Collober,2011)有将连续数字转为数字的操作，因此怀疑这步没有做会不会带来效果的降低。
+
+怀着此疑问在devel过程中将预测出错的Tag的相关词信息都打印了出来。查看了6307个错误tag中的前5%，发现错误结果的分布与预期并不相符。
+
+1. 的确有因为没有将数字泛化带来的错误，但很少
     
-        如，在同一个句子中，"1:10"因为在字典中存在而被正确标记为m(量词)，但是"1:20"因为不在字典中而被记为UNK，被标记为v(动词)。
+    如，在同一个句子中，"1:10"因为在字典中存在而被正确标记为m(量词)，但是"1:20"因为不在字典中而被记为UNK，被标记为v(动词)。
 
-        此外，如果一个数字的词语被识别为UNK，即使自己不分错，但是经过LSTM，也有可能对其他结果造成潜在影响。
+    此外，如果一个数字的词语被识别为UNK，即使自己不分错，但是经过LSTM，也有可能对其他结果造成潜在影响。
 
-        因此，做 `将连续数字变为特定字符`的操作对效果提升或许是有帮助的。
+    因此，做 `将连续数字变为特定字符`的操作对效果提升或许是有帮助的。
 
-    2. 极少量gold词性存在疑问
+2. 极少量gold词性存在疑问
     
-        如：`俄_j    纪念_v  普希金_nh   **诞辰_v**  一百九十九_m    周年_q`
+    如：`俄_j    纪念_v  普希金_nh   **诞辰_v**  一百九十九_m    周年_q`
 
-        `江泽民_nh   、_wp   李鹏_nh 、_wp   朱镕基_nh   、_wp   李瑞环_nh   、_wp   李岚清_nh   等_u    中央_n  **领导_v**  同志_n  走_v    上_v    主席台_n`
+    `江泽民_nh   、_wp   李鹏_nh 、_wp   朱镕基_nh   、_wp   李瑞环_nh   、_wp   李岚清_nh   等_u    中央_n  **领导_v**  同志_n  走_v    上_v    主席台_n`
 
-        `大港_n  公司_n  装卸_v  四_m    队_q    队长_n  **逄_ni**   新学_nh 说_v ` （ni表示机构类名词；这里应该首先是分词错误）
+    `大港_n  公司_n  装卸_v  四_m    队_q    队长_n  **逄_ni**   新学_nh 说_v ` （ni表示机构类名词；这里应该首先是分词错误）
     
-    3. 大多数是`多词性词语`词性标注错误
+3. 大多数是`多词性词语`词性标注错误
 
-        如：`和`的c和p词性(连词和介词) ， `经过`的p与v词性，`与`的p与c词性，`就`的d与c词性
+    如：`和`的c和p词性(连词和介词) ， `经过`的p与v词性，`与`的p与c词性，`就`的d与c词性
         
-        这似乎还是说明目前的模型表达能力还是有不足。
+    这似乎还是说明目前的模型表达能力还是有不足。
 
-    综上，在粗略观察错误Tag结果后，接下来就需要做：
+综上，在粗略观察错误Tag结果后，接下来就需要做：
     
-    1. 读输入时，将连续数字串转为特定字符(Transform continues digits to specified character in reading words)
+1. 读输入时，将连续数字串转为特定字符(Transform continues digits to specified character in reading words)
      
-    2. 增强模型表达能力(Enhance model expression ability)
+2. 增强模型表达能力(Enhance model expression ability)
      
         按照师兄的指导，目前主要想将前一个的Tag输出加入到当前Tag的预测中，这样一定程度上考虑了Tag间的转移。
 
-3. corpus processing or feature engineering[TODO]
+###corpus processing or feature engineering[TODO]
 
-4. Check current Model[TODO]
+###Check current Model[TODO]
     
-    \-noise processing
+\-noise processing
 
-    \+dropout    
+\+dropout    
 
-5. update model[doing]
+###update model[doing]
 
-    1. issues \#6 ， model 2
+1. issues \#6 ， model 2
 
-        目前在训练时上一个TAG完全使用Gold。最大迭代轮次10轮。TAG的Embedding维度设置为5。
+    目前在训练时上一个TAG完全使用Gold。最大迭代轮次10轮。TAG的Embedding维度设置为5。
 
-        最后一次迭代 `training accuracy = 98.29%` , 在迭代过程中最好的devel效果为`best devel acc = 96.34%` , 使用此时的模型得到测试集上的结果：` test acc = 96.31%`
+    最后一次迭代 `training accuracy = 98.29%` , 在迭代过程中最好的devel效果为`best devel acc = 96.34%` , 使用此时的模型得到测试集上的结果：` test acc = 96.31%`
 
-        **效果与不加前一个tag信息相比并没有提升**。
+    **效果与不加前一个tag信息相比并没有提升**。
 
-        目前测试将Embedding维度设置为7后效果是否有提升；
+    目前测试将Embedding维度设置为7后效果是否有提升；
 
 
 
