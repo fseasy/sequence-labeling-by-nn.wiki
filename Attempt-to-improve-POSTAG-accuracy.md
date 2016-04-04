@@ -56,7 +56,13 @@ Following @OnePlus , a series of action will be done .
 
     \+dropout    
 
-5. update model(+CRF)[TODO] 
+5. update model[doing]
+
+    1. #6 ， model 2
+
+        目前在训练时上一个TAG完全使用Gold。最大迭代轮次10轮，最后一次迭代 `training accuracy = 98.29%` , 在迭代过程中最好的devel效果为`best devel acc = 96.34%` , 使用此时的模型得到测试集上的结果：` test acc = 96.31%`
+
+        **效果与不加前一个tag信息相比并没有提升**。
 
 
 
