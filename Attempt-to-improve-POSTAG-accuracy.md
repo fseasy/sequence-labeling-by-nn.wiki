@@ -72,20 +72,25 @@ using Chinese to make it clearly .
 
 ###update model[doing]
 
-1. issues \#7 ， model 2
+####1.issues \#7 ， model 2
 
-    目前在训练时上一个TAG完全使用Gold。最大迭代轮次10轮。TAG的Embedding维度设置为5。
+目前在训练时上一个TAG完全使用Gold。最大迭代轮次10轮。TAG的Embedding维度设置为5。
 
-    最后一次迭代 `training accuracy = 98.29%` , 在迭代过程中最好的devel效果为`best devel acc = 96.34%` , 使用此时的模型得到测试集上的结果：` test acc = 96.31%`
+最后一次迭代 `training accuracy = 98.29%` , 在迭代过程中最好的devel效果为`best devel acc = 96.34%` , 使用此时的模型得到测试集上的结果：` test acc = 96.31%`
 
-    **效果与不加前一个tag信息相比并没有提升**。
+**效果与不加前一个tag信息相比并没有提升**。
 
-    目前测试将Embedding维度设置为7后效果是否有提升；
+目前测试将Embedding维度设置为7后效果是否有提升；
 
-    将TAG的Embedding设置为7维后，发现在10轮迭代中，最大的devel结果为`best devel acc = 96.26%` , 使用此时的模型得到的测试集上的结果为：` test acc = 96.28` , 速度在14k/s tokens(比LTP低了10倍)
+将TAG的Embedding设置为7维后，发现在10轮迭代中，最大的devel结果为`best devel acc = 96.26%` , 使用此时的模型得到的测试集上的结果为：` test acc = 96.28` , 速度在14k/s tokens(比LTP低了10倍)
 
-    看出将维度增大后在不改变迭代轮次的情况下效果出现了轻微的下降！ 猜测增大维度后需要更多的迭代轮次去学习。考虑到性能问题，更大的TAG Embedding维度是没有必要的。
+看出将维度增大后在不改变迭代轮次的情况下效果出现了轻微的下降！ 猜测增大维度后需要更多的迭代轮次去学习。考虑到性能问题，更大的TAG Embedding维度是没有必要的。
 
+在修改速度度量后，设置Tag Embedding 维度为5，最大迭代轮次为15 ， 得到以下结果：
+
+|training acc| best devel(@pku-weibo)|test(@pku-weibo)|devel(@pku) |test(@pku)|devel(@weibo)|test(@weibo) | 
+|------------|-----------------------|----------------|------------|----------|-------------|-------------|
+| 98.4855%   | 96.2750%              | 96.2261 %      |  97.9798%  | 98.0088 %| 92.9018 %   | 93.0096 %   |   
 
 
 
