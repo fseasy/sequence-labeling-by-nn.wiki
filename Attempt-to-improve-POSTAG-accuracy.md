@@ -12,13 +12,17 @@ After the start of several epoches , As the increasing of training epoch , train
 
 **update**
 
-The LTP got <del>97+%</del> at validation and test on the *PKU* dataset , instead of *PKU-WEIBO* joint dataset . So result should be updated .
+The LTP got <del>97+%</del> (after fix the gold corpus subtle bug , LTP got nearly 98% accuracy )at validation and test on the *PKU* dataset , instead of *PKU-WEIBO* joint dataset . So result should be updated .
 
 **results in table**
 
+```
+Bellow result is out of date ! keep it for temporal . 
 |training acc\*| best devel(@pku-weibo)\*|test(@pku-weibo)|devel(@pku) |test(@pku)|devel(@weibo)|test(@weibo) | 
 |------------|-----------------------|----------------|------------|----------|-------------|-------------|
 | 98.87%     | 96.33%                | 96.33%         |  97.9456 % | 97.9853 % |93.1476 %   | 93.3387 %   |
+```
+The accuracy is remarked at fixed gold data .(following result are all based on the fixed data )
 
 |dataset          | LTP accuracy | trans_number + pre_tag |
 |-----------------|--------------|------------------------|
