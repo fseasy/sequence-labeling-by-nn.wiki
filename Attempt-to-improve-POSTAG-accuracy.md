@@ -12,7 +12,7 @@ After the start of several epoches , As the increasing of training epoch , train
 
 **update**
 
-The LTP got 97+% at validation and test on the *PKU* dataset , instead of *PKU-WEIBO* joint dataset . So result should be updated .
+The LTP got <del>97+%</del> at validation and test on the *PKU* dataset , instead of *PKU-WEIBO* joint dataset . So result should be updated .
 
 **results in table**
 
