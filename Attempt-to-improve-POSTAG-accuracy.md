@@ -20,6 +20,16 @@ The LTP got 97+% at validation and test on the *PKU* dataset , instead of *PKU-W
 |------------|-----------------------|----------------|------------|----------|-------------|-------------|
 | 98.87%     | 96.33%                | 96.33%         |  97.9456 % | 97.9853 % |93.1476 %   | 93.3387 %   |
 
+|dataset          | LTP accuracy | trans_number + pre_tag |
+|-----------------|--------------|------------------------|
+|pku-weibo-train  | -            |98.87%                |
+|pku-weibo-holdout| 96.5185%     |96.3366 % ↓             |
+|pku-weibo-test   | 96.5050%     |96.3295 % ↓             |
+|pku-holdout      | 98.0078%     |97.9482 % ↓             |
+|pku-test         | 97.9956%     |97.9871 % ↓             |
+|weibo-holdout    | 93.5718%     |93.1476 % ↓             |
+|weibo-test       | 93.8154%     |93.3387 % ↓             |
+
 > training acc \:  it is the result of the last epoch
 
 > best devel \: we save the model which get the best accuracy at developing dataset . The all following result is based on the model .
