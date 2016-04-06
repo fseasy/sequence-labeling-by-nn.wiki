@@ -62,7 +62,25 @@ using Chinese to make it clearly .
      
         按照师兄的指导，目前主要想将前一个的Tag输出加入到当前Tag的预测中，这样一定程度上考虑了Tag间的转移。
 
-###corpus processing or feature engineering[TODO]
+###corpus processing or feature engineering[DOING]
+
+####1.Translate continues number to specific character
+
+When reading tokens , we translate continues numbers to specific characters(##) , as (Collebert,2011) did ;
+
+Also adding prevois tag information(as described at following) , The result seems not bad \:
+
+|dataset          | LTP accuracy | trans_number + pre_tag |
+|-----------------|--------------|------------------------|
+|pku-weibo-train  | -            |98.4776%                |
+|pku-weibo-holdout| 96.5185%     |96.4691 % ↓             |
+|pku-weibo-test   | 96.5050%     |96.3994 % ↓             |
+|pku-holdout      | 98.0078%     |98.1031 % ↑             |
+|pku-test         | 97.9956%     |98.0442 % ↑             |
+|weibo-holdout    | 93.5718%     |93.4316 % ↓             |
+|weibo-test       | 93.8154%     |93.2359 % ↓             |
+
+It seems indicated that , for weibo , we may need some more feature engineering .
 
 ###Check current Model[TODO]
     
@@ -88,9 +106,12 @@ using Chinese to make it clearly .
 
 在修改速度度量后，设置Tag Embedding 维度为5，最大迭代轮次为15 ， 得到以下结果：
 
-|training acc| best devel(@pku-weibo)|test(@pku-weibo)|devel(@pku) |test(@pku)|devel(@weibo)|test(@weibo) | 
-|------------|-----------------------|----------------|------------|----------|-------------|-------------|
-| 98.4855%   | 96.2750%              | 96.2261 %      |  97.9798%  | 98.0088 %| 92.9018 %   | 93.0096 %   |   
-
-
-
+|dataset          | LTP accuracy | trans_number + pre_tag |
+|-----------------|--------------|------------------------|
+|pku-weibo-train  | -            |98.4855%                |
+|pku-weibo-holdout| 96.5185%     |96.2750 % ↓             |
+|pku-weibo-test   | 96.5050%     |96.2261 % ↓             |
+|pku-holdout      | 98.0078%     |97.9798 % ↓             |
+|pku-test         | 97.9956%     |98.0088 % ↑             |
+|weibo-holdout    | 93.5718%     |92.9018 % ↓             |
+|weibo-test       | 93.8154%     |93.0096 % ↓             |
