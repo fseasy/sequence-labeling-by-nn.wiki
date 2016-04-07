@@ -2,14 +2,14 @@ We using LTP postagger result as the baseline .
 
 ###Acuracy
 
-|dataset| accuracy |
-|-------|----------|
-|pku-weibo-holdout| 96.5185% |
-|pku-weibo-test   | 96.5050% |
-|pku-holdout      | 98.0078% |
-|pku-test         | 97.9956% |
-|weibo-holdout    | 93.5718% |
-|weibo-test       | 93.8154% |
+|dataset          | accuracy | sentence number|tokens number|time cost(s) |
+|-----------------|----------|----------------|-------------|--------------|
+|pku-weibo-holdout| 96.5232% |    8,000       |   172,054   |7.6078        |
+|pku-weibo-test   | 96.5075% |  12,500        |-            |12.2051       |
+|pku-holdout      | 98.0148% |    5,000       |   114,293   |5.2861        |
+|pku-test         | 97.9996% |    7,500       |-            |7.94973       |
+|weibo-holdout    | 93.5718% |    3,000       | 57,761      |2.7445        |
+|weibo-test       | 93.8154% |    5,000       |-            |4.46433       |
 
 > using the existed LTP model while evaluation on the fixed gold data .
 
