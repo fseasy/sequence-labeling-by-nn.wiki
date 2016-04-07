@@ -104,7 +104,7 @@ It seems indicated that , for weibo , we may need some more feature engineering 
 
 ###update model[doing]
 
-####1.issues \#7 ， model 2
+####1.issues \#7 ， model 2 (加入前一个Tag的信息)
 
 目前在训练时上一个TAG完全使用Gold。最大迭代轮次10轮。TAG的Embedding维度设置为5。
 
@@ -120,7 +120,7 @@ It seems indicated that , for weibo , we may need some more feature engineering 
 
 在修改速度度量后，设置Tag Embedding 维度为5，最大迭代轮次为15 ， 得到以下结果：
 
-|dataset          | LTP accuracy | trans_number + pre_tag |
+|dataset          | LTP accuracy | pre_tag                |
 |-----------------|--------------|------------------------|
 |pku-weibo-train  | -            |98.4855%                |
 |pku-weibo-holdout| 96.5185%     |96.2750 % ↓             |
@@ -129,3 +129,23 @@ It seems indicated that , for weibo , we may need some more feature engineering 
 |pku-test         | 97.9956%     |98.0088 % ↑             |
 |weibo-holdout    | 93.5718%     |92.9018 % ↓             |
 |weibo-test       | 93.8154%     |93.0096 % ↓             |
+
+###改变低频词训练逻辑
+
+之前在训练时，UNK是不能被训练的（因为UNK在training data中是肯定不会出现的！）。这里为了训练UNK，将训练集中低频词以一定的概率替换为UNK来训练。
+
+这里，将替换低频词的阈值设定为1（在训练集中仅出现一次），将替换概率设置为0.2 . (即 `freq <= 1 && rand_prob <= 0.2` 时做替换。)
+
+> \+ Trans_number , \+ pre_tag
+
+|dataset          | LTP accuracy | trans_number + pre_tag + UNK_replace |
+|-----------------|--------------|------------------------|
+|pku-weibo-train  | -            |98.1760%                |
+|pku-weibo-holdout| 96.5185%     |96.3808 % ↓             |
+|pku-weibo-test   | 96.5050%     |96.3482 % ↓             |
+|pku-holdout      | 98.0078%     |98.0042 % ↓             |
+|pku-test         | 97.9956%     |98.0202 % ↑             |
+|weibo-holdout    | 93.5718%     |93.1684 % ↓             |
+|weibo-test       | 93.8154%     |93.3315 % ↓             |
+
+加入此种策略后在此参数设置下相比不加UNK_replace大部分结果略有下降（在weibo_test下有轻微提高）。主要还是微博语料上做得不如LTP，需要尽可能详细分析一下错误信息。
