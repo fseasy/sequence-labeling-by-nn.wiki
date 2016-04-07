@@ -18,7 +18,7 @@ The LTP got <del>97+%</del> (after fix the gold corpus subtle bug , LTP got near
 
 The accuracy is remarked at fixed gold data .(following result are all based on the fixed data )
 
-|dataset          | LTP accuracy | trans_number + pre_tag |
+|dataset          | LTP accuracy | BILSTM |
 |-----------------|--------------|------------------------|
 |pku-weibo-train  | -            |98.87%                |
 |pku-weibo-holdout| 96.5232%     |96.3366 % ↓             |
