@@ -16,21 +16,15 @@ The LTP got <del>97+%</del> (after fix the gold corpus subtle bug , LTP got near
 
 **results in table**
 
-```
-Bellow result is out of date ! keep it for temporal . 
-|training acc\*| best devel(@pku-weibo)\*|test(@pku-weibo)|devel(@pku) |test(@pku)|devel(@weibo)|test(@weibo) | 
-|------------|-----------------------|----------------|------------|----------|-------------|-------------|
-| 98.87%     | 96.33%                | 96.33%         |  97.9456 % | 97.9853 % |93.1476 %   | 93.3387 %   |
-```
 The accuracy is remarked at fixed gold data .(following result are all based on the fixed data )
 
 |dataset          | LTP accuracy | trans_number + pre_tag |
 |-----------------|--------------|------------------------|
 |pku-weibo-train  | -            |98.87%                |
-|pku-weibo-holdout| 96.5185%     |96.3366 % ↓             |
-|pku-weibo-test   | 96.5050%     |96.3295 % ↓             |
-|pku-holdout      | 98.0078%     |97.9482 % ↓             |
-|pku-test         | 97.9956%     |97.9871 % ↓             |
+|pku-weibo-holdout| 96.5232%     |96.3366 % ↓             |
+|pku-weibo-test   | 96.5075%     |96.3295 % ↓             |
+|pku-holdout      | 98.0148%     |97.9482 % ↓             |
+|pku-test         | 97.9996%    |97.9871 % ↓             |
 |weibo-holdout    | 93.5718%     |93.1476 % ↓             |
 |weibo-test       | 93.8154%     |93.3387 % ↓             |
 
@@ -87,10 +81,10 @@ Also adding prevois tag information(as described at following) , The result seem
 |dataset          | LTP accuracy | trans_number + pre_tag |
 |-----------------|--------------|------------------------|
 |pku-weibo-train  | -            |98.4776%                |
-|pku-weibo-holdout| 96.5185%     |96.4691 % ↓             |
-|pku-weibo-test   | 96.5050%     |96.3994 % ↓             |
-|pku-holdout      | 98.0078%     |98.1031 % ↑             |
-|pku-test         | 97.9956%     |98.0442 % ↑             |
+|pku-weibo-holdout| 96.5232%     |96.4691 % ↓             |
+|pku-weibo-test   | 96.5075%     |96.3994 % ↓             |
+|pku-holdout      | 98.0148%     |98.1031 % ↑             |
+|pku-test         | 97.9996%     |98.0442 % ↑             |
 |weibo-holdout    | 93.5718%     |93.4316 % ↓             |
 |weibo-test       | 93.8154%     |93.2359 % ↓             |
 
@@ -123,10 +117,10 @@ It seems indicated that , for weibo , we may need some more feature engineering 
 |dataset          | LTP accuracy | pre_tag                |
 |-----------------|--------------|------------------------|
 |pku-weibo-train  | -            |98.4855%                |
-|pku-weibo-holdout| 96.5185%     |96.2750 % ↓             |
-|pku-weibo-test   | 96.5050%     |96.2261 % ↓             |
-|pku-holdout      | 98.0078%     |97.9798 % ↓             |
-|pku-test         | 97.9956%     |98.0088 % ↑             |
+|pku-weibo-holdout| 96.5232%     |96.2750 % ↓             |
+|pku-weibo-test   | 96.5075%     |96.2261 % ↓             |
+|pku-holdout      | 98.0148%     |97.9798 % ↓             |
+|pku-test         | 97.9996%     |98.0088 % ↑             |
 |weibo-holdout    | 93.5718%     |92.9018 % ↓             |
 |weibo-test       | 93.8154%     |93.0096 % ↓             |
 
@@ -141,10 +135,10 @@ It seems indicated that , for weibo , we may need some more feature engineering 
 |dataset          | LTP accuracy | trans_number + pre_tag + UNK_replace |
 |-----------------|--------------|------------------------|
 |pku-weibo-train  | -            |98.1760%                |
-|pku-weibo-holdout| 96.5185%     |96.3808 % ↓             |
-|pku-weibo-test   | 96.5050%     |96.3482 % ↓             |
-|pku-holdout      | 98.0078%     |98.0042 % ↓             |
-|pku-test         | 97.9956%     |98.0202 % ↑             |
+|pku-weibo-holdout| 96.5232%     |96.3808 % ↓             |
+|pku-weibo-test   | 96.5075%     |96.3482 % ↓             |
+|pku-holdout      | 98.0148%     |98.0042 % ↓             |
+|pku-test         | 97.9996%     |98.0202 % ↑             |
 |weibo-holdout    | 93.5718%     |93.1684 % ↓             |
 |weibo-test       | 93.8154%     |93.3315 % ↓             |
 
