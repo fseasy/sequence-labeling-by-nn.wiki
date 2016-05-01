@@ -4,22 +4,26 @@ We using LTP postagger result as the baseline .
 
 |dataset          | accuracy | sentence number|tokens number|time cost(s) |
 |-----------------|----------|----------------|-------------|--------------|
-|pku-weibo-holdout| 96.5232% |    8,000       |   172,054   |7.6078        |
-|pku-weibo-test   | 96.5075% |  12,500        |-            |12.2051       |
-|pku-holdout      | 98.0148% |    5,000       |   114,293   |5.2861        |
-|pku-test         | 97.9996% |    7,500       |-            |7.94973       |
-|weibo-holdout    | 93.5718% |    3,000       | 57,761      |2.7445        |
-|weibo-test       | 93.8154% |    5,000       |-            |4.46433       |
+|pku-weibo-holdout| 96.7452% |    8,000       |   172,054   |1.48          |
+|pku-weibo-test   | 96.7364% |  12,500        |-            |2.34          |
+|pku-holdout      | 98.3586% |    5,000       |   114,293   |1.05          |
+|pku-test         | 98.3456% |    7,500       |-            |1.58          |
+|weibo-holdout    | 93.5527% |    3,000       | 57,761      |0.57          |
+|weibo-test       | 93.8329% |    5,000       |-            |0.91          |
 
 > using the existed LTP model while evaluation on the fixed gold data .
 
+> updated ! using LTP model 3.3.1 , using `otpos`(single process) , at `node GPU05` with CPU `Intel(R) Xeon(R) CPU E5-2690 v3 @ 2.60GHz(48 processors)` and  Total Memory `251.64 GB`
+
 ###Speed
 
-速度：106.14k/s
+about **118.53 K tokens/s** 
 
-> according to [offical report](http://www.ltp-cloud.com/intro/#pos)
+> updated . 
 
-###Error stat
+> 使用50k句子、共996,862词的wiki数据做测试(运行环境与上述相同) ， 运行时间为8.41 s , 由此计算速度为： 996,862. / 1000 / 8.41 = 118.53 K tokens/s
+
+###Error stat\*
 
 ####PKU-holdout
 
@@ -166,3 +170,5 @@ top 10 words and tags pair(word:true_tag => predict_tag) for predicting error
 给:v=>p 22
 到:p=>v 22
 ```
+
+> * 未更新，[TODO]
