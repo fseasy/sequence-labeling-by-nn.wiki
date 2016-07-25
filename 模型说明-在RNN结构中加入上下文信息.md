@@ -22,7 +22,7 @@
 |---------------------------------------------|-------------------|----------------| 
 | Shallow Input1(unigram) F2I LSTM + Context  | 95.55%            | 95.52%         | 
 | Shallow Input1(unigram) F2I LSTM            | 94.87%            | 94.71%         | 
-| Shallow Input1(bigram) F2I LSTM             |   96.45           | 96.41%         |
+| Shallow Input1(bigram) F2I LSTM             | 96.45%            | 96.41%         |
 
 # 后续
 
