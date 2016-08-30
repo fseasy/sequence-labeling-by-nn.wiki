@@ -27,7 +27,7 @@ Fact : 最好用RNN的结构做一个序列标注框架出来，关键是快，�
 1. [[词性标注-LTP结果评价|POSTAGGER-BASELINE(using-LTP)]] 
 2. [[词性标注-初始实验|Results-at-First-Experimental-Running]]
 3. [[词性标注-实验|Experiments-on-Postagger]]
-4. [[词性标注-尝试提高|Attempt-to-improve-POSTAG-accuracy.md]]
+4. [[词性标注-尝试提高|Attempt-to-improve-POSTAG-accuracy]]
 
 
 ### 命名实体识别
@@ -44,4 +44,3 @@ Fact : 最好用RNN的结构做一个序列标注框架出来，关键是快，�
 
 1. [[词性标注-MLP的代码结构分析|postagger_code_structure_analysis]]
 2. [[代码错误总结|errors_record]]
-
