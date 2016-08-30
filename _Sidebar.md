@@ -1,6 +1,6 @@
 [[主页|Home]]
 
-[[进展|progress.md]]
+[[进展|progress]]
 
 [[数据记录|home#数据记录]]
 
