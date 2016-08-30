@@ -1,1 +1,1 @@
-基于神经网络的序列标注任务
+基于神经网络的序列标注任务 - WIKI (wiki语法见[[gollum|https://github.com/gollum/gollum/wiki]])

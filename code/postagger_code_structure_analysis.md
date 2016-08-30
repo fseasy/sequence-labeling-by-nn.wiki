@@ -2,7 +2,7 @@
 
 ## 结构图
 
-![放大才能看得清！](img/postagger_mlp.png)
+[[code/img/postagger_mlp.png|放大才能看得清]]
 
 ## 分析
 

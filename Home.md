@@ -17,31 +17,31 @@ Fact : 最好用RNN的结构做一个序列标注框架出来，关键是快，�
 
 ### 中文分词
 
-1. [中文分词-数据集信息](data-record/中文分词-数据集信息.md)
-2. [中文分词-LTP结果评价及速度](data-record/中文分词-LTP结果评价及速度.md)
-3. [中文分词-实验结果](data-record/中文分词-实验结果.md)
+1. [[中文分词-数据集信息|中文分词-数据集信息]]
+2. [中文分词-LTP结果评价及速度|中文分词-LTP结果评价及速度]
+3. [中文分词-实验结果|中文分词-实验结果]
 
 ### 词性标注
 
 
 1. [[词性标注-LTP结果评价|POSTAGGER-BASELINE(using-LTP)]] 
 2. [[词性标注-初始实验|Results-at-First-Experimental-Running]]
-3. [词性标注-实验](data-record/Experiments-on-Postagger.md) 
-4. [词性标注-尝试提高](data-record/Attempt-to-improve-POSTAG-accuracy.md)
+3. [[词性标注-实验|Experiments-on-Postagger]]
+4. [[词性标注-尝试提高|Attempt-to-improve-POSTAG-accuracy.md]]
 
 
 ### 命名实体识别
 
-1. [命名实体识别-LTP结果评价](data-record/命名实体识别baseline\(使用LTP\).md)
-2. [命名实体识别-实验结果](data-record/命名实体识别实验结果.md)
+1. [[命名实体识别-LTP结果评价|命名实体识别baseline(使用LTP)]]
+2. [[命名实体识别-实验结果|命名实体识别实验结果]]
 
 ## 问题记录
 
-1. [分词评价程序的不一致性](problem/分词评价的不一致性.md)
-2. [在RNN结构中加入上下文信息](problem/模型说明-在RNN结构中加入上下文信息.md)
+1. [[分词评价程序的不一致性|分词评价的不一致性]]
+2. [[在RNN结构中加入上下文信息|模型说明-在RNN结构中加入上下文信息]]
 
 ## 代码记录
 
-1. [词性标注-MLP的代码结构分析](code/postagger_code_structure_analysis.md)
-2. [代码错误总结](code/errors_record.md)
+1. [[词性标注-MLP的代码结构分析|postagger_code_structure_analysis]]
+2. [[代码错误总结|errors_record]]
 
