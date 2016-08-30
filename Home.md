@@ -23,8 +23,9 @@ Fact : 最好用RNN的结构做一个序列标注框架出来，关键是快，�
 
 ### 词性标注
 
-1. [词性标注-LTP结果评价](data-record/POSTAGGER-BASELINE(using-LTP).md)
-2. [词性标注-初始实验](data-record/Results-at-First-Experimental-Running.md)
+
+1. [[词性标注-LTP结果评价|POSTAGGER-BASELINE(using-LTP)]] 
+2. [[词性标注-初始实验|Results-at-First-Experimental-Running]]
 3. [词性标注-实验](data-record/Experiments-on-Postagger.md) 
 4. [词性标注-尝试提高](data-record/Attempt-to-improve-POSTAG-accuracy.md)
 
